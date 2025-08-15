@@ -169,6 +169,19 @@ tr:nth-child(even){
     justify-content: center;
     align-items: center;
 }
+footer{
+    background-color: rgb(66, 2, 75);
+    color: white;
+    font-size: 3vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    bottom: 0;
+    height: 7vh;
+    margin-top: 5vh;
+    font-weight: bolder;
+}
 
 
 
@@ -224,10 +237,11 @@ tr:nth-child(even){
         position: relative;
         padding:3.5rem;
         border-radius: 10px 0 10px 0;
+        z-index: 100;
         list-style-type: none;
         position: inherit;
         right: 65.3vw;
-        display: none;
+        display: block;
         float: right;
     }
     #toggleTheme{

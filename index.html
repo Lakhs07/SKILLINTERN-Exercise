@@ -16,7 +16,7 @@
         <i class="fa fa-bars custome-icon" onclick="Toggle()"  ></i>
      <ul class="nav-2" id="icon">
         <li>
-            <a href="#">Home</a>
+            <a href="#home">Home</a>
         </li>
         <li><a href="#">About</a></li>
         <li><a href="#">Contact</a></li>
@@ -50,9 +50,12 @@
         </tbody>
     </table>
     </div>
-    <div class="studentDiv">
+    <section id="home">
+        <div class="studentDiv">
      <img src="image1.jpg" alt=" Student" class="student">
-   </div>   
+   </div>  
+    </section>
+     
     <h3 class="formHead">Add Student</h3>
     <div class="form">
         <form id="addStudent" onsubmit="success()">
@@ -84,7 +87,9 @@
     <button id="toggleTheme" onclick="themeChange()">
         Change Theme here!!!
     </button>
-   
+   <footer>
+    &copy; Skill Test
+   </footer>
     <script>
         const Welcome = () => {
             alert("Welcome to the Skills Test!");
