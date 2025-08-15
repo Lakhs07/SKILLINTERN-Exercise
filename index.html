@@ -7,13 +7,13 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
-<body>
+<body onload="Welcome()">
     <header>
         <h2>Welcome to the Web Skills Test</h2>
     </header>
           
     <nav >
-        <i class="fas fa-bars custome-icon" onclick="Toggle()"  ></i>
+        <i class="fa fa-bars custome-icon" onclick="Toggle()"  ></i>
      <ul class="nav-2" id="icon">
         <li>
             <a href="#">Home</a>
@@ -61,7 +61,7 @@
             <label for="email" id="email1" name="email">Email:</label>
             <input type="email" name="email" id="email" required/>&nbsp;
             <label for="message" id="message1">Message:</label>
-            <textarea name="message" id="message" rows="4" cols="0"></textarea>
+            <textarea name="message" id="message" rows="4" cols="0" required></textarea>
             <input type="submit" value="Submit" class="Submit"/>
         </form>
     </div>

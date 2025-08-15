@@ -27,12 +27,12 @@ header h2{
     font-size:4vh;
 }
 .custome-icon{
-    color: black;
-    font-size: 5vh;
-    position: absolute;
-    top:0vh;
-    right: 15px;
     display: none;
+    color: black;
+    font-size: 14vh;
+    position: absolute;
+    top:1.5vh;
+    right: 10vw;
 }
 
 nav{
@@ -208,15 +208,16 @@ tr:nth-child(even){
     }
     nav .nav-2 li a{
         position: relative;
-        top: 14vh;
+        top: 38vh;
         background-color:rgb(202, 54, 202);
         color: rgb(255, 255, 255);
-        padding: 13px;
+        padding: 10vh;
 
     }
     .nav-2 li{
         display: flex;
         flex-direction: column;
+        
     }   
     
     nav .nav-2{
@@ -231,7 +232,7 @@ tr:nth-child(even){
     }
     #toggleTheme{
         position:absolute;
-        top: 50vh;
+        top: 58vh;
     }
    .student{
     width: 50%;
