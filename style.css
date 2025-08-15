@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap');
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:"Libertinus Sans" ;
+    
+}
+
+body{
+    background-color: white;
+    overflow-x: hidden;
+    width: 100vw;
+    scroll-behavior: smooth;
+}
+header{
+    background-color: rgb(99, 78, 120);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    width: 100vw;
+    
+}
+header h2{
+    font-size:4vh;
+}
+.custome-icon{
+    color: black;
+    font-size: 5vh;
+    position: absolute;
+    top:0vh;
+    right: 15px;
+    display: none;
+}
+
+nav{
+    background-color: rgb(212, 193, 232);
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    gap: 3rem;
+}
+nav ul{
+    display: flex;
+    flex-direction: row;
+    gap: 2.5rem;
+}
+nav ul li{
+    list-style-type: none;
+}
+nav a{
+     position: relative;
+     left: 77vw;
+     color: rgb(131, 69, 150);
+     font-size: 3vh;
+     text-decoration: none;
+     font-weight: bolder;
+     cursor: pointer;
+}
+nav a:hover{
+    color: rgb(10, 94, 239);
+    
+}
+tbody ,  td , tr{
+    border: 1px solid rgb(5, 5, 5);
+    padding: 10px; 
+    border-radius: 6px;
+}
+
+table{
+    padding: 40px;
+    width: 70vw;
+   
+}
+tr:nth-child(odd){
+    background-color:#ce81f2;
+}
+tr:nth-child(even){
+    background-color: rgb(213, 180, 234);
+}
+.tableStudents{
+    display: flex;
+    justify-self: center;
+    align-items: center;
+}
+.formHead{
+    font-size: 4vh;
+    display: flex;
+    align-items: center;
+    justify-content: center ;
+    color: rgb(60, 23, 210);
+    margin: 4vh;
+}
+#addStudent{
+    display: flex;
+    flex-direction: column;
+    margin-left: 40vw;
+    margin-top: 5vh;
+}
+#addStudent input[type='name']  , #addStudent input[type='email'] 
+{
+    width: 25vw;
+    height: 5vh;
+    border-radius: 10px;
+    border:1px solid black;
+    padding: 1vh;
+}
+#addStudent .Submit{
+    width: 7vw;
+    height: 5vh;
+    font-size: 3vh;
+    margin-top: 3vh;
+    background-color: #ce81f2;
+    color: white;
+    border: none;
+    border-radius: 2px;
+}
+#addStudent .Submit:hover{
+    background-color: rgb(219, 218, 219);
+    color: rgb(239, 130, 5);
+}
+#addStudent label{
+    font-size: 2.4vh;
+    font-weight: bolder;
+}
+#addStudent textarea{
+    width: 25vw ;
+    border-radius: 10px;
+    padding: 1.5vh;
+    border: 1px solid black;
+}
+.student{
+    width:15vw;
+    height: 30vh;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 50%;
+    box-shadow: 5px 5px 80px rgb(0, 0, 0) , -5px -5px -40px white ;
+}
+.studentDiv{
+    display: flex;
+    justify-content: center;
+}
+.divForStudentDetail{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#toggleTheme{
+    padding: 10px;
+    background: linear-gradient(45deg , white , rgb(114, 113, 113));
+    color: rgb(48, 1, 95);
+    font-weight: bolder;
+    font-size: 3vh;
+    border: none;
+    border-radius: 36px;
+    position: absolute;
+    top: 23vh;
+}
+#toggleTheme:hover{
+    color:white;
+    background: linear-gradient(180deg , rgb(189, 186, 186) ,rgb(44, 44, 44));
+}
+.studentCount{
+    font-size: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media screen and (max-width: 600px) {
+    body{
+         width: 100%;
+    }
+    .custome-icon{
+        display: block;
+        
+    }
+    nav{
+        display: flex;
+        position: absolute;
+        height: 6vh;
+        flex-direction:column;
+        justify-content: center;
+        align-items: center;
+        background-color:rgb(212, 193, 232) ;
+        gap: 1rem;
+        width: 100%;
+    }
+    nav .nav-2 li a{
+        position: relative;
+        top: 14vh;
+        background-color:rgb(202, 54, 202);
+        color: rgb(255, 255, 255);
+        padding: 13px;
+
+    }
+    .nav-2 li{
+        display: flex;
+        flex-direction: column;
+    }   
+    
+    nav .nav-2{
+        position: relative;
+        padding:3.5rem;
+        border-radius: 10px 0 10px 0;
+        list-style-type: none;
+        position: inherit;
+        right: 65.3vw;
+        display: none;
+        float: right;
+    }
+    #toggleTheme{
+        position:absolute;
+        top: 50vh;
+    }
+   .student{
+    width: 50%;
+    height: 50%;
+   }
+}

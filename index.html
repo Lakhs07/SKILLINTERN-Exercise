@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Skill Test</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <header>
+        <h2>Welcome to the Web Skills Test</h2>
+    </header>
+          
+    <nav >
+        <i class="fas fa-bars custome-icon" onclick="Toggle()"  ></i>
+     <ul class="nav-2" id="icon">
+        <li>
+            <a href="#">Home</a>
+        </li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+     </ul>
+    </nav>
+     <div class="tableStudents">
+        <table id="tableData">
+        <th>
+            <tr>
+                <td>Name</td>
+                <td>Age</td>
+                <td>Contact</td>
+            </tr>
+        </th>
+        <tbody>
+            <tr>
+                <td>John Doe</td>
+                <td>34</td>
+                <td>7834782452</td>
+            </tr>
+            <tr>
+                <td>Helen</td>
+                <td>23</td>
+                <td>8764649911</td>
+            </tr>
+            <tr>
+                <td>Ferus</td>
+                <td>14</td>
+                <td>8898459934</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    <div class="studentDiv">
+     <img src="image1.jpg" alt=" Student" class="student">
+   </div>   
+    <h3 class="formHead">Add Student</h3>
+    <div class="form">
+        <form id="addStudent" onsubmit="success()">
+            <label for="name" id="name1">Name:</label>
+            <input type="name" id="name" name="name" required/>&nbsp;
+            <label for="email" id="email1" name="email">Email:</label>
+            <input type="email" name="email" id="email" required/>&nbsp;
+            <label for="message" id="message1">Message:</label>
+            <textarea name="message" id="message" rows="4" cols="0"></textarea>
+            <input type="submit" value="Submit" class="Submit"/>
+        </form>
+    </div>
+    <div class="divForStudentDetail">
+        <table id="studentDetail">
+        <thead>
+            <tr>
+                <td>SI</td>
+                <td>Name</td>
+                <td>Email</td>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+    </div>
+   <p class="studentCount">Total Students:&nbsp; <span id="studentCount">0</span></p>
+
+    <button id="toggleTheme" onclick="themeChange()">
+        Change Theme here!!!
+    </button>
+   
+    <script>
+        const Welcome = () => {
+            alert("Welcome to the Skills Test!");
+        }
+        const Toggle = () =>{
+            const elementStyle = document.getElementById('icon').style;
+            if(elementStyle.display === 'none'){
+                elementStyle.display = 'block';
+            }
+            else{
+                elementStyle.display= ' none';
+            }
+        }
+        const success = () =>{
+            alert('Form submitted successfully!');
+        }
+        const theme = document.getElementById('toggleTheme');
+        const body = document.body;
+        const name = document.getElementById('name1');
+        const email = document.getElementById('email1');
+        const message = document.getElementById('message1');
+        // const currentTheme = localStorage.getItem('theme') || 'light-theme';
+        // body.classList.add(currentTheme);
+        const themeChange = () =>{
+            if(body.style.backgroundColor === 'white'){
+                body.style.backgroundColor = 'black';
+                name.style.color = 'white';
+                email.style.color = 'white';
+                message.style.color = 'white';
+            }   
+            else{
+                body.style.backgroundColor = 'white';
+                name.style.color = 'black';
+                email.style.color = 'black';
+                message.style.color = 'black';
+            }
+        }
+        let dataList = JSON.parse(localStorage.getItem('dataList'))|| [];
+        const form = document.getElementById('addStudent');
+        const tableBody = document.querySelector('#studentDetail tbody');
+
+        const localStorageSave = () => {
+            localStorage.setItem('datalist',JSON.stringify(dataList));
+        }
+
+        const updateTable = () => {
+            tableBody.innerHTML = "";
+            dataList.forEach( (item ,index)=> {
+                const row = document.createElement('tr');
+                row.innerHTML=`
+                    <td>${index+1}</td>
+                    <td>${item.name}</td>
+                    <td>${item.email}</td>
+
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        const studentCount = document.getElementById('studentCount');
+        form.addEventListener('submit' , function(event) {
+            event.preventDefault();
+            const name2 = document.getElementById('name').value.trim();
+            const email2 = document.getElementById('email').value.trim();
+            if(name2 && email2){
+                dataList.push({name:name2,email:email2});
+                localStorageSave();
+                updateTable();
+                form.reset();   
+
+            }
+            studentCount.textContent = dataList.length;
+        });
+
+        updateTable();
+    </script>
+</body>
+</html>
